@@ -386,6 +386,21 @@ install_aur_helper() {
     fi
 }
 
+# Install ChatGPT from OpenAI's signed Arch Linux repository
+install_chatgpt() {
+    if pacman -Q chatgpt-bin &> /dev/null; then
+        log_info "Official ChatGPT desktop app already installed"
+        return
+    fi
+
+    log_info "Installing ChatGPT from OpenAI's official repository..."
+    curl --proto '=https' --tlsv1.2 -fL -o /tmp/install-chatgpt-arch.sh \
+        https://persistent.oaistatic.com/codex-app-prod/linux/install-arch.sh
+    sudo bash /tmp/install-chatgpt-arch.sh
+    rm -f /tmp/install-chatgpt-arch.sh
+    log_info "Official ChatGPT desktop app installed"
+}
+
 # Optional: Install additional power tools from AUR
 install_aur_power_tools() {
     if command -v yay &> /dev/null; then
@@ -576,7 +591,7 @@ post_install_info() {
     echo "  - Programming languages (Python, Node.js, C/C++)"
     echo "  - IDEs (VSCode, Cursor AI, Obsidian)"
     echo "  - Office suite (LibreOffice)"
-    echo "  - Browsers & chat apps (Firefox, Google Chrome, Telegram, WeChat)"
+    echo "  - Browsers & chat apps (Firefox, Google Chrome, ChatGPT, Telegram, WeChat)"
     echo "  - Music apps (Strawberry, Spotify)"
     echo "  - VPN (Tailscale)"
     echo "  - Cloud storage (Dropbox)"
@@ -627,6 +642,7 @@ main() {
     install_browsers
     install_tailscale
     install_power_management
+    install_chatgpt            # Install from OpenAI's signed repository
     install_aur_helper
     install_vscode_retry        # Retry VSCode after yay is installed
     install_cursor_retry        # Retry Cursor after yay is installed
