@@ -48,6 +48,7 @@ install_dev_tools() {
         github-cli \
         vim \
         neovim \
+        tmux \
         curl \
         wget \
         openssh \
